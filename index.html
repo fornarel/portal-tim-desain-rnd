@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL TIM DESAIN & RND</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; user-select: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <!-- 1. HALAMAN LOGIN & PENDAFTARAN MANDIRI -->
+    <div id="loginSection" class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 max-w-md w-full text-center">
+            <div class="w-20 h-20 bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-md overflow-hidden border border-slate-100 p-1">
+                <img id="loginLogoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHVJREFUeNrs17ENgCAMBMFu4PwfI6OIC2jTjZ0y9j/yVUkpY8uX1H9o22fP6n4NlZ8sXU8m95Hj6r8X03mP1uM7q6X39H6jC9k5vV8C4vV4tW96zO7V5v8uH816vcfKrf0v035Pz5v8v2X7F1f/h1+2P0C2V5/D1G1XwAAAABJRU5ErkJggg==" class="w-full h-full object-contain rounded-xl" alt="Logo JPX">
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 mb-1">DESAIN & RND PORTAL</h1>
+            <p class="text-slate-500 text-sm mb-6">Masuk dengan email tim yang sudah disetujui atau daftar mandiri untuk pengajuan akses.</p>
+            
+            <div class="space-y-3">
+                <button onclick="loginWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md shadow-blue-500/20 transition-all duration-200">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5 bg-white rounded-full p-0.5" alt="Google logo">
+                    <span>Masuk dengan Akun Tim</span>
+                </button>
+
+                <button onclick="openRegisterModal()" class="w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-4 rounded-xl border border-slate-300 transition-all duration-200 text-sm">
+                    <i class="fa-solid fa-user-plus text-blue-600"></i>
+                    <span>Daftar Akun Tim Baru</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HALAMAN UTAMA APLIKASI (DASHBOARD) -->
+    <div id="appSection" class="hidden min-h-screen flex flex-col">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+            <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-900 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 overflow-hidden p-0.5">
+                        <img id="navLogoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHVJREFUeNrs17ENgCAMBMFu4PwfI6OIC2jTjZ0y9j/yVUkpY8uX1H9o22fP6n4NlZ8sXU8m95Hj6r8X03mP1uM7q6X39H6jC9k5vV8C4vV4tW96zO7V5v8uH816vcfKrf0v035Pz5v8v2X7F1f/h1+2P0C2V5/D1G1XwAAAABJRU5ErkJggg==" class="w-full h-full object-contain rounded-lg" alt="Logo JPX">
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 block leading-tight">PORTAL TIM DESAIN & RND</span>
+                        <span id="userRoleBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Aktifkan Notifikasi Browser -->
+                    <button id="btnEnableNotif" onclick="requestDesktopNotification()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl flex items-center justify-center transition" title="Aktifkan Notifikasi Desktop">
+                        <i id="notifDesktopIcon" class="fa-solid fa-bell-slash text-slate-400"></i>
+                    </button>
+
+                    <!-- Lonceng Notifikasi In-App -->
+                    <div class="relative">
+                        <button onclick="toggleNotifDrawer()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl flex items-center justify-center transition relative" title="Pusat Notifikasi">
+                            <i class="fa-solid fa-bell"></i>
+                            <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-rose-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow">0</span>
+                        </button>
+
+                        <!-- Dropdown Notifikasi -->
+                        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+                            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bell text-blue-600"></i> Notifikasi Terbaru
+                                </span>
+                                <button onclick="markAllNotifsRead()" class="text-[11px] font-semibold text-blue-600 hover:text-blue-700">Tandai dibaca</button>
+                            </div>
+                            <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-slate-100 text-xs">
+                                <p class="p-4 text-center text-slate-400 italic">Belum ada notifikasi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="syncData(false)" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl flex items-center justify-center transition" title="Refresh Data Tim">
+                        <i id="syncIcon" class="fa-solid fa-rotate"></i>
+                    </button>
+
+                    <button id="btnSettings" onclick="openSettings()" class="hidden w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl flex items-center justify-center transition" title="Pengaturan Logo">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    
+                    <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+                        <img id="userAvatar" src="" class="w-9 h-9 rounded-full border border-slate-200" alt="Avatar">
+                        <div class="hidden sm:block text-left">
+                            <span id="userName" class="text-xs font-bold block text-slate-800"></span>
+                            <span id="userEmail" class="text-[10px] text-slate-400 block"></span>
+                        </div>
+                        <button onclick="logout()" class="ml-1 text-slate-400 hover:text-red-600 transition p-2" title="Keluar">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- BANNER PERINGATAN REVISI (Khusus Anggota Tim yang Punya Tugas Revisi) -->
+        <div id="revisionAlertBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-amber-950" id="revisionAlertTitle">Ada tugas Anda yang perlu direvisi!</p>
+                        <p class="text-[11px] text-amber-800" id="revisionAlertDesc">Periksa catatan revisi dari Lead pada daftar hasil kerja di bawah.</p>
+                    </div>
+                </div>
+                <button onclick="filterRevisionTasks()" class="text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 rounded-xl shrink-0 transition">
+                    Lihat Revisi
+                </button>
+            </div>
+        </div>
+
+        <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Kolom Kiri: Form Setoran Kerja & Log Aktivitas -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-up text-blue-600"></i> Setor Hasil Kerja
+                    </h2>
+                    <p class="text-slate-500 text-xs mb-5">Unggah tautan Google Drive file pekerjaan Anda di sini.</p>
+
+                    <form id="submissionForm" onsubmit="handleSubmission(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pekerjaan</label>
+                            <select id="taskCategory" required class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600">
+                                <option value="" disabled selected>Pilih Kategori...</option>
+                                <option value="Desain Grafis">🎨 Desain Grafis</option>
+                                <option value="Motion Design">🎬 Motion Design</option>
+                                <option value="3D Creation">🧊 3D Creation / Modeling</option>
+                                <option value="UI/UX Design">📱 UI/UX Design</option>
+                                <option value="R&D / Prototyping">🔬 R&D / Prototyping</option>
+                                <option value="Lainnya">✨ Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul / Nama Tugas</label>
+                            <input type="text" id="taskTitle" required placeholder="Contoh: Banner Promosi JPX v1" class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Link Google Drive</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                </span>
+                                <input type="url" id="driveLink" required placeholder="https://drive.google.com/..." class="w-full text-sm rounded-xl border border-slate-200 pl-9 pr-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600">
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-1 block">Pastikan akses link Google Drive sudah diatur ke "Anyone with the link can view".</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+                            <textarea id="taskNote" rows="2" placeholder="Keterangan singkat..." class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow-md shadow-blue-500/20 transition">
+                            Kirim Hasil Kerja
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Log Aktivitas Tim -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-slate-400"></i> Aktivitas Terbaru
+                    </h3>
+                    <div id="activityLogList" class="space-y-3 max-h-48 overflow-y-auto text-xs text-slate-600 pr-1">
+                        <p class="text-slate-400 italic">Belum ada aktivitas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Persetujuan Anggota Tim (Khusus Lead) & Daftar Setoran Tim -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Panel Persetujuan Anggota Tim (Hanya tampil untuk Lead) -->
+                <div id="pendingUsersPanel" class="hidden bg-amber-50/70 rounded-2xl border border-amber-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-amber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-user-check text-amber-600"></i> Persetujuan Pendaftaran Anggota Tim
+                        </h3>
+                        <span id="pendingCount" class="text-[10px] font-bold bg-amber-200/80 text-amber-900 px-2.5 py-0.5 rounded-full">0 Menunggu</span>
+                    </div>
+                    <div id="pendingUsersList" class="space-y-2">
+                        <p class="text-xs text-amber-800/70 italic">Tidak ada pendaftaran baru yang menunggu persetujuan.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-blue-600"></i> Daftar Hasil Kerja Tim
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <select id="statusFilter" onchange="renderTasks()" class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl focus:outline-none">
+                                <option value="ALL">Semua Status</option>
+                                <option value="Menunggu Review">Menunggu Review</option>
+                                <option value="Revisi">Perlu Revisi</option>
+                                <option value="Disetujui">Disetujui</option>
+                            </select>
+                            <span id="taskCount" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1.5 rounded-full">0 Tugas</span>
+                        </div>
+                    </div>
+
+                    <div id="taskList" class="space-y-3">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400">
+                            <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+                            Belum ada hasil kerja yang disetorkan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL PENDAFTARAN MANDIRI ANGGOTA TIM -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-blue-600"></i> Daftar Akun Tim Baru
+                </h3>
+                <button onclick="closeRegisterModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Isi data diri Anda. Akun akan aktif setelah disetujui oleh Lead di dashboard.</p>
+
+            <form id="registerForm" onsubmit="handleRegisterUser(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="regName" required placeholder="Contoh: Raka Pratama" class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Google / Tim</label>
+                    <input type="email" id="regEmail" required placeholder="nama@email.com" class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Peran / Fokus Utama</label>
+                    <select id="regDivision" required class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                        <option value="Desain Grafis">🎨 Desain Grafis</option>
+                        <option value="Motion Design">🎬 Motion Design</option>
+                        <option value="3D Creation">🧊 3D Creation</option>
+                        <option value="R&D / Prototyping">🔬 R&D / Prototyping</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    Kirim Pendaftaran
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PENGATURAN LOGO -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-blue-600"></i> Pengaturan Logo Custom
+                </h3>
+                <button onclick="closeSettings()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Ubah URL gambar logo aplikasi Anda di sini (berlaku selama sesi aktif).</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL Link Gambar Logo</label>
+                    <input type="url" id="customLogoUrl" placeholder="https://example.com/logo.png" class="w-full text-sm rounded-xl border border-slate-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                </div>
+                <button onclick="saveLogoSettings()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    Simpan Logo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('keydown', function(e) {
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        const LEAD_EMAIL = "andikafornarel@gmail.com";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhoVdpZ1YinDw8mQJatavloIYjaRxAfieM4Dya1Pji9SgwpcZNQG0B84FWhSo12ZUyJA/exec";
+
+        let currentUser = null;
+        let tasks = [];
+        let activities = [];
+        let users = [];
+
+        // State Notifikasi & Auto-Polling
+        let notifications = [];
+        let knownTaskSnapshot = null; // Map id -> status
+        let pollingIntervalId = null;
+
+        const defaultLogo = document.getElementById('navLogoImg').src;
+        let appLogo = defaultLogo;
+
+        window.onload = function() {
+            applyLogo();
+            fetchUsersQuietly();
+            updateDesktopNotifIcon();
+        };
+
+        function applyLogo() {
+            document.getElementById('navLogoImg').src = appLogo;
+            document.getElementById('loginLogoImg').src = appLogo;
+        }
+
+        // --- SISTEM SUARA & NOTIFIKASI BROWSER + IN-APP ---
+        function playNotificationSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {}
+        }
+
+        function updateDesktopNotifIcon() {
+            const icon = document.getElementById('notifDesktopIcon');
+            if (!icon) return;
+            if ('Notification' in window && Notification.permission === 'granted') {
+                icon.className = "fa-solid fa-volume-high text-emerald-600";
+                document.getElementById('btnEnableNotif').title = "Notifikasi Desktop Aktif";
+            } else {
+                icon.className = "fa-solid fa-bell-slash text-slate-400";
+                document.getElementById('btnEnableNotif').title = "Klik untuk Aktifkan Notifikasi Desktop";
+            }
+        }
+
+        async function requestDesktopNotification() {
+            if (!('Notification' in window)) {
+                showToast("Browser ini tidak mendukung notifikasi desktop.", "info");
+                return;
+            }
+            const perm = await Notification.requestPermission();
+            updateDesktopNotifIcon();
+            if (perm === 'granted') {
+                showToast("Notifikasi desktop & suara diaktifkan!", "success");
+                playNotificationSound();
+            } else {
+                showToast("Izin notifikasi desktop ditolak browser.", "info");
+            }
+        }
+
+        function pushInAppNotification(title, body, type = 'info') {
+            notifications.unshift({
+                id: Date.now() + Math.random(),
+                title,
+                body,
+                type,
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                unread: true
+            });
+            if (notifications.length > 30) notifications.pop();
+            renderNotifications();
+            playNotificationSound();
+            showToast(`${title}: ${body}`, type === 'revision' ? 'warning' : 'success');
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body: body, icon: appLogo });
+                } catch (e) {}
+            }
+        }
+
+        function renderNotifications() {
+            const badge = document.getElementById('notifBadge');
+            const list = document.getElementById('notifList');
+            const unreadCount = notifications.filter(n => n.unread).length;
+
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount > 9 ? '9+' : unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (notifications.length === 0) {
+                list.innerHTML = '<p class="p-4 text-center text-slate-400 italic">Belum ada notifikasi.</p>';
+                return;
+            }
+
+            list.innerHTML = notifications.map(n => {
+                const badgeColor = n.type === 'revision'
+                    ? 'bg-amber-100 text-amber-800'
+                    : (n.type === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800');
+                return `
+                    <div class="p-3 ${n.unread ? 'bg-blue-50/40' : 'bg-white'} hover:bg-slate-50 transition">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeColor}">${n.title}</span>
+                            <span class="text-[10px] text-slate-400">${n.time}</span>
+                        </div>
+                        <p class="text-slate-700 leading-snug">${n.body}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleNotifDrawer() {
+            const dd = document.getElementById('notifDropdown');
+            dd.classList.toggle('hidden');
+        }
+
+        function markAllNotifsRead() {
+            notifications.forEach(n => n.unread = false);
+            renderNotifications();
+        }
+
+        function checkTaskChangesForNotifications(newTaskList) {
+            if (!currentUser) return;
+            const isLead = currentUser.email === LEAD_EMAIL.toLowerCase();
+
+            // Pertama kali muat setelah login: simpan baseline agar tidak spam notifikasi lama
+            if (knownTaskSnapshot === null) {
+                knownTaskSnapshot = new Map();
+                newTaskList.forEach(t => {
+                    knownTaskSnapshot.set(String(t.id), {
+                        status: String(t.status || ''),
+                        feedback: String(t.feedback || '')
+                    });
+                });
+                return;
+            }
+
+            newTaskList.forEach(t => {
+                const tid = String(t.id);
+                const prev = knownTaskSnapshot.get(tid);
+                const curStatus = String(t.status || '');
+                const curFeedback = String(t.feedback || '');
+                const taskOwnerEmail = String(t.authorEmail || '').trim().toLowerCase();
+
+                // 1. Tugas baru masuk -> Notifikasi ke Lead (jika bukan Lead sendiri yang input)
+                if (!prev) {
+                    if (isLead && taskOwnerEmail !== LEAD_EMAIL.toLowerCase()) {
+                        pushInAppNotification(
+                            "Laporan Baru Masuk",
+                            `${t.authorName} menyetor [${t.category}]: "${t.title}"`,
+                            "new_report"
+                        );
+                    }
+                } else {
+                    // 2. Perubahan status / catatan revisi -> Notifikasi ke pemilik tugas
+                    const statusChanged = prev.status !== curStatus;
+                    const feedbackChanged = prev.feedback !== curFeedback && curFeedback.trim() !== '';
+
+                    if (taskOwnerEmail === currentUser.email && (statusChanged || feedbackChanged)) {
+                        if (curStatus === 'Revisi') {
+                            pushInAppNotification(
+                                "Perlu Revisi dari Lead",
+                                `Tugas "${t.title}" perlu diperbaiki${curFeedback ? ': ' + curFeedback : '.'}`,
+                                "revision"
+                            );
+                        } else if (curStatus === 'Disetujui') {
+                            pushInAppNotification(
+                                "Laporan Disetujui",
+                                `Tugas "${t.title}" telah disetujui oleh Lead!`,
+                                "approved"
+                            );
+                        }
+                    }
+                }
+
+                knownTaskSnapshot.set(tid, { status: curStatus, feedback: curFeedback });
+            });
+        }
+
+        function updateRevisionBanner() {
+            const banner = document.getElementById('revisionAlertBanner');
+            if (!currentUser) {
+                banner.classList.add('hidden');
+                return;
+            }
+            const myRevisions = tasks.filter(t =>
+                String(t.authorEmail || '').trim().toLowerCase() === currentUser.email &&
+                String(t.status || '') === 'Revisi'
+            );
+
+            if (myRevisions.length > 0) {
+                document.getElementById('revisionAlertTitle').innerText =
+                    `Ada ${myRevisions.length} laporan Anda yang berstatus REVISI!`;
+                document.getElementById('revisionAlertDesc').innerText =
+                    `Tugas terbaru: "${myRevisions[0].title}"${myRevisions[0].feedback ? ' — Catatan: ' + myRevisions[0].feedback : ''}`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function filterRevisionTasks() {
+            const filterEl = document.getElementById('statusFilter');
+            if (filterEl) {
+                filterEl.value = 'Revisi';
+                renderTasks();
+            }
+        }
+
+        // --- PENDAFTARAN & LOGIN ---
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+        }
+
+        async function fetchUsersQuietly() {
+            if (!SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=getAll&_t=${Date.now()}`);
+                const data = await res.json();
+                if (Array.isArray(data.users)) {
+                    users = data.users;
+                }
+            } catch (e) {
+                console.error("Fetch users error:", e);
+            }
+        }
+
+        async function handleRegisterUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const division = document.getElementById('regDivision').value;
+
+            if (!name || !email || !email.includes("@")) return;
+
+            await fetchUsersQuietly();
+            const existing = users.find(u => String(u.email || '').trim().toLowerCase() === email);
+            if (existing) {
+                const st = String(existing.status || 'Pending').toLowerCase();
+                if (st === 'approved') {
+                    alert("Email ini sudah disetujui! Silakan langsung klik 'Masuk dengan Akun Tim'.");
+                } else if (st === 'rejected') {
+                    alert("Pendaftaran untuk email ini sebelumnya ditolak. Hubungi Lead.");
+                } else {
+                    alert("Email ini sudah terdaftar dan sedang menunggu persetujuan Lead.");
+                }
+                closeRegisterModal();
+                return;
+            }
+
+            const newUser = {
+                name: name,
+                email: email,
+                division: division,
+                status: 'Pending',
+                registeredAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+
+            users.push(newUser);
+            await pushToCloud({
+                action: 'registerUser',
+                user: newUser,
+                activityText: `Pendaftaran tim baru: ${name} (${email} - ${division})`
+            });
+
+            document.getElementById('registerForm').reset();
+            closeRegisterModal();
+            alert("Pendaftaran terkirim! Silakan tunggu persetujuan Lead sebelum masuk ke portal.");
+            showToast("Pendaftaran dikirim ke Lead.", "success");
+        }
+
+        async function loginWithGoogle() {
+            let email = prompt("Masukkan email tim Anda untuk masuk:", "");
+            if (!email) return;
+
+            email = email.trim().toLowerCase();
+            if (!email.includes("@")) {
+                showToast("Format email tidak valid.", "info");
+                return;
+            }
+
+            if (email === LEAD_EMAIL.toLowerCase()) {
+                currentUser = {
+                    name: "Andika Fornarel",
+                    email: email,
+                    role: "lead",
+                    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}`
+                };
+                showApp();
+                showToast("Selamat datang, Lead!", "success");
+                return;
+            }
+
+            await fetchUsersQuietly();
+            const found = users.find(u => String(u.email || '').trim().toLowerCase() === email);
+
+            if (!found) {
+                alert("Email belum terdaftar. Silakan klik 'Daftar Akun Tim Baru' terlebih dahulu.");
+                return;
+            }
+
+            const statusLower = String(found.status || 'Pending').trim().toLowerCase();
+            if (statusLower !== 'approved') {
+                alert(`Akun Anda berstatus "${found.status || 'Pending'}". Hubungi Lead untuk disetujui.`);
+                return;
+            }
+
+            currentUser = {
+                name: found.name || email.split('@')[0],
+                email: email,
+                role: "member",
+                avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}`
+            };
+
+            showApp();
+            showToast(`Selamat datang, ${currentUser.name}!`, "success");
+        }
+
+        function logout() {
+            currentUser = null;
+            knownTaskSnapshot = null;
+            notifications = [];
+            if (pollingIntervalId) {
+                clearInterval(pollingIntervalId);
+                pollingIntervalId = null;
+            }
+            document.getElementById('appSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            showToast("Anda telah keluar.", "info");
+        }
+
+        function showApp() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+
+            document.getElementById('userName').innerText = currentUser.name;
+            document.getElementById('userEmail').innerText = currentUser.email;
+            document.getElementById('userAvatar').src = currentUser.avatar;
+
+            const roleBadge = document.getElementById('userRoleBadge');
+            const btnSettings = document.getElementById('btnSettings');
+            const pendingPanel = document.getElementById('pendingUsersPanel');
+
+            if (currentUser.role === "lead" || currentUser.email === LEAD_EMAIL.toLowerCase()) {
+                roleBadge.innerText = "Lead / Head";
+                roleBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-amber-100 text-amber-700";
+                btnSettings.classList.remove('hidden');
+                pendingPanel.classList.remove('hidden');
+            } else {
+                roleBadge.innerText = "Team Member";
+                roleBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-blue-100 text-blue-700";
+                btnSettings.classList.add('hidden');
+                pendingPanel.classList.add('hidden');
+            }
+
+            knownTaskSnapshot = null;
+            notifications = [];
+            renderNotifications();
+            syncData(false);
+
+            // Auto-cek laporan baru & revisi tiap 15 detik selama portal terbuka
+            if (pollingIntervalId) clearInterval(pollingIntervalId);
+            pollingIntervalId = setInterval(() => {
+                if (currentUser) syncData(true);
+            }, 15000);
+        }
+
+        function normalizeTask(raw, index) {
+            if (!raw || typeof raw !== 'object') return null;
+            const idVal = raw.id ?? raw.ID ?? raw.Id ?? String(index + 1);
+            const titleVal = raw.title ?? raw.Title ?? raw.judul ?? '';
+            const authorVal = raw.authorName ?? raw.author ?? raw.name ?? raw.AuthorName ?? 'Anggota Tim';
+            const emailVal = raw.authorEmail ?? raw.email ?? raw.AuthorEmail ?? '';
+            const catVal = raw.category ?? raw.Category ?? raw.kategori ?? 'Umum';
+            const linkVal = raw.link ?? raw.Link ?? raw.url ?? '#';
+            const noteVal = raw.note ?? raw.Note ?? raw.catatan ?? '';
+            const statusVal = raw.status ?? raw.Status ?? 'Menunggu Review';
+            const feedbackVal = raw.feedback ?? raw.Feedback ?? raw.revisi ?? '';
+            const dateVal = raw.date ?? raw.Date ?? raw.tanggal ?? '-';
+
+            if (!String(titleVal).trim() && !String(linkVal).trim()) return null;
+
+            return {
+                id: String(idVal),
+                authorName: String(authorVal || 'Anggota Tim'),
+                authorEmail: String(emailVal || ''),
+                category: String(catVal || 'Umum'),
+                title: String(titleVal || 'Tanpa Judul'),
+                link: String(linkVal || '#'),
+                note: String(noteVal || ''),
+                status: String(statusVal || 'Menunggu Review'),
+                feedback: String(feedbackVal || ''),
+                date: String(dateVal || '-')
+            };
+        }
+
+        function normalizeActivity(raw) {
+            if (!raw) return null;
+            if (typeof raw === 'string') return { text: raw, time: '-' };
+            const textVal = raw.text ?? raw.Text ?? raw.activity ?? '';
+            const timeVal = raw.time ?? raw.Time ?? raw.waktu ?? '-';
+            if (!String(textVal).trim()) return null;
+            return { text: String(textVal), time: String(timeVal) };
+        }
+
+        async function syncData(silent = false) {
+            const syncIcon = document.getElementById('syncIcon');
+            if (syncIcon && !silent) syncIcon.classList.add('fa-spin');
+
+            if (SCRIPT_URL) {
+                try {
+                    const res = await fetch(`${SCRIPT_URL}?action=getAll&_t=${Date.now()}`);
+                    const data = await res.json();
+                    const rawTasks = Array.isArray(data.tasks) ? data.tasks : [];
+                    const rawActivities = Array.isArray(data.activities) ? data.activities : [];
+                    users = Array.isArray(data.users) ? data.users : [];
+
+                    tasks = rawTasks.map((item, idx) => normalizeTask(item, idx)).filter(Boolean);
+                    activities = rawActivities.map(item => normalizeActivity(item)).filter(Boolean);
+
+                    checkTaskChangesForNotifications(tasks);
+
+                    if (!silent) showToast("Data tim tersinkronisasi", "info");
+                } catch (e) {
+                    console.error("Sync error:", e);
+                    if (!silent) showToast("Gagal mengambil data dari server.", "info");
+                }
+            }
+
+            if (syncIcon) syncIcon.classList.remove('fa-spin');
+            updateRevisionBanner();
+            renderPendingUsers();
+            renderTasks();
+            renderActivities();
+        }
+
+        function renderPendingUsers() {
+            if (!currentUser || currentUser.email !== LEAD_EMAIL.toLowerCase()) return;
+            const listEl = document.getElementById('pendingUsersList');
+            const countEl = document.getElementById('pendingCount');
+
+            const pending = users.filter(u => String(u.status || 'Pending').trim().toLowerCase() === 'pending');
+            countEl.innerText = `${pending.length} Menunggu`;
+
+            if (pending.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-amber-800/70 italic">Tidak ada pendaftaran baru yang menunggu persetujuan.</p>';
+                return;
+            }
+
+            listEl.innerHTML = pending.map(u => {
+                const emailClean = String(u.email || '').trim().toLowerCase();
+                return `
+                    <div class="bg-white rounded-xl border border-amber-200 p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-900 block">${u.name || 'Anggota Baru'}</span>
+                            <span class="text-[11px] text-slate-500 block">${emailClean} • ${u.division || 'Tim'}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="setUserApproval('${emailClean}', 'Approved')" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg transition">Setujui</button>
+                            <button onclick="setUserApproval('${emailClean}', 'Rejected')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white font-semibold px-3 py-1.5 rounded-lg transition">Tolak</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function setUserApproval(email, newStatus) {
+            if (!currentUser || currentUser.email !== LEAD_EMAIL.toLowerCase()) return;
+            const target = users.find(u => String(u.email || '').trim().toLowerCase() === email);
+            if (target) target.status = newStatus;
+
+            renderPendingUsers();
+            const actText = `Lead ${newStatus === 'Approved' ? 'menyetujui' : 'menolak'} akun tim ${email}`;
+            addActivity(actText);
+            await pushToCloud({
+                action: 'setUserStatus',
+                email: email,
+                status: newStatus,
+                activityText: actText
+            });
+            showToast(`Status akun ${email}: ${newStatus}`, "success");
+        }
+
+        async function pushToCloud(payload) {
+            if (!SCRIPT_URL) return;
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {
+                console.error("Push error:", e);
+            }
+        }
+
+        function handleSubmission(e) {
+            e.preventDefault();
+            const category = document.getElementById('taskCategory').value;
+            const title = document.getElementById('taskTitle').value;
+            const link = document.getElementById('driveLink').value;
+            const note = document.getElementById('taskNote').value;
+
+            const newTask = {
+                id: Date.now().toString(),
+                authorName: currentUser.name,
+                authorEmail: currentUser.email,
+                category: category,
+                title: title,
+                link: link,
+                note: note,
+                status: 'Menunggu Review',
+                feedback: '',
+                date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+
+            tasks.unshift(newTask);
+            if (knownTaskSnapshot) {
+                knownTaskSnapshot.set(newTask.id, { status: newTask.status, feedback: '' });
+            }
+            renderTasks();
+            const actText = `${currentUser.name} menyetor tugas [${category}]: "${title}"`;
+            addActivity(actText);
+            pushToCloud({ action: 'addTask', task: newTask, activityText: actText });
+
+            document.getElementById('submissionForm').reset();
+            showToast("Hasil kerja berhasil disetorkan! Lead akan mendapat notifikasi.", "success");
+        }
+
+        function updateTaskStatus(taskId, newStatus) {
+            if (!currentUser || currentUser.email !== LEAD_EMAIL.toLowerCase()) {
+                alert("Akses ditolak! Hanya Lead yang dapat mengubah status tugas.");
+                return;
+            }
+
+            const task = tasks.find(t => String(t.id) === String(taskId));
+            if (!task) return;
+
+            if (newStatus === 'Revisi') {
+                let fb = prompt("Masukkan catatan revisi untuk pekerja:", task.feedback || "");
+                if (fb === null) return;
+                task.feedback = fb;
+            }
+
+            task.status = newStatus;
+            if (knownTaskSnapshot) {
+                knownTaskSnapshot.set(String(task.id), { status: task.status, feedback: task.feedback || '' });
+            }
+            renderTasks();
+            const actText = `Lead mengubah status "${task.title}" menjadi [${newStatus}]`;
+            addActivity(actText);
+            pushToCloud({ action: 'updateTask', task: task, activityText: actText });
+            showToast(`Status tugas diperbarui menjadi ${newStatus} (notifikasi dikirim ke anggota tim)`, "success");
+        }
+
+        function deleteTask(taskId) {
+            if (!currentUser || currentUser.email !== LEAD_EMAIL.toLowerCase()) {
+                alert("Akses ditolak! Hanya Lead yang dapat menghapus tugas.");
+                return;
+            }
+            if (!confirm("Apakah Anda yakin ingin menghapus data tugas ini?")) return;
+
+            tasks = tasks.filter(t => String(t.id) !== String(taskId));
+            renderTasks();
+            pushToCloud({ action: 'deleteTask', taskId: taskId });
+            showToast("Tugas berhasil dihapus.", "info");
+        }
+
+        function addActivity(text) {
+            activities.unshift({ text: text, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) });
+            if (activities.length > 20) activities.pop();
+            renderActivities();
+        }
+
+        function renderActivities() {
+            const container = document.getElementById('activityLogList');
+            const safeActs = Array.isArray(activities) ? activities.filter(a => a && a.text) : [];
+            if (safeActs.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 italic">Belum ada aktivitas.</p>';
+                return;
+            }
+            container.innerHTML = safeActs.map(act => `
+                <div class="flex items-start gap-2 border-b border-slate-100 pb-2">
+                    <span class="text-[10px] text-slate-400 whitespace-nowrap">${act.time || '-'}</span>
+                    <p class="text-slate-600 leading-tight">${act.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('taskList');
+            const filterVal = document.getElementById('statusFilter')?.value || 'ALL';
+            let safeTasks = Array.isArray(tasks) ? tasks.filter(t => t && (t.title || t.id)) : [];
+            if (filterVal !== 'ALL') {
+                safeTasks = safeTasks.filter(t => String(t.status || '') === filterVal);
+            }
+            document.getElementById('taskCount').innerText = `${safeTasks.length} Tugas`;
+
+            if (safeTasks.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 shadow-sm">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+                        Tidak ada hasil kerja pada filter ini.
+                    </div>
+                `;
+                return;
+            }
+
+            const isLead = currentUser && currentUser.email === LEAD_EMAIL.toLowerCase();
+
+            container.innerHTML = safeTasks.map((t, idx) => {
+                const taskId = String(t.id || idx);
+                const author = t.authorName || 'Anggota Tim';
+                const dateStr = t.date || '-';
+                const category = t.category || 'Umum';
+                const title = t.title || 'Tanpa Judul';
+                const link = t.link || '#';
+                const status = t.status || 'Menunggu Review';
+                const note = t.note || '';
+                const feedback = t.feedback || '';
+                const isMyTask = currentUser && String(t.authorEmail || '').trim().toLowerCase() === currentUser.email;
+
+                let statusBadge = 'bg-blue-50 text-blue-700 border-blue-200';
+                let cardBorder = 'border-slate-200';
+                if (status === 'Disetujui') {
+                    statusBadge = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                } else if (status === 'Revisi') {
+                    statusBadge = 'bg-amber-100 text-amber-800 border-amber-300';
+                    if (isMyTask) cardBorder = 'border-amber-400 ring-2 ring-amber-200/60';
+                }
+
+                return `
+                    <div class="bg-white rounded-2xl border ${cardBorder} p-5 shadow-sm space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${category}</span>
+                                    <span class="text-[10px] text-slate-400">• Oleh: ${author} (${dateStr})</span>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-base">${title}</h3>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${statusBadge}">${status}</span>
+                        </div>
+
+                        ${note ? `<p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong>Catatan:</strong> ${note}</p>` : ''}
+                        
+                        ${feedback ? `<p class="text-xs text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200"><strong><i class="fa-solid fa-pen-to-square mr-1"></i>Catatan Revisi Lead:</strong> ${feedback}</p>` : ''}
+
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <a href="${link}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg transition">
+                                <i class="fa-brands fa-google-drive"></i> Buka File Google Drive
+                            </a>
+
+                            ${isLead ? `
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="updateTaskStatus('${taskId}', 'Disetujui')" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-2.5 py-1.5 rounded-lg transition">Setujui</button>
+                                    <button onclick="updateTaskStatus('${taskId}', 'Revisi')" class="text-xs bg-amber-500 hover:bg-amber-600 text-white font-medium px-2.5 py-1.5 rounded-lg transition">Revisi</button>
+                                    <button onclick="deleteTask('${taskId}')" class="text-xs text-slate-400 hover:text-red-600 p-1.5 transition"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openSettings() {
+            if (!currentUser || currentUser.email !== LEAD_EMAIL.toLowerCase()) return;
+            document.getElementById('customLogoUrl').value = appLogo === defaultLogo ? '' : appLogo;
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveLogoSettings() {
+            const newUrl = document.getElementById('customLogoUrl').value;
+            if (!newUrl) return;
+            appLogo = newUrl;
+            applyLogo();
+            closeSettings();
+            showToast("Logo berhasil diperbarui untuk sesi ini!", "success");
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            let bgClass = 'bg-slate-900 text-white';
+            if (type === 'info') bgClass = 'bg-blue-600 text-white';
+            else if (type === 'warning') bgClass = 'bg-amber-600 text-white';
+            
+            toast.className = `${bgClass} text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 transform translate-y-2 opacity-0 transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid fa-bell text-sm"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('translate-y-2', 'opacity-0'); }, 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
+Menganalisis
