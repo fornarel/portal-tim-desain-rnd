@@ -1,8 +1,3 @@
-
-
-
-Ikon HTML
-index
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,7 +20,7 @@ index
     <div id="loginSection" class="flex items-center justify-center min-h-screen p-4">
         <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8 max-w-md w-full text-center">
             <div class="w-20 h-20 bg-blue-900 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-md overflow-hidden border border-slate-100 p-1">
-                <img id="loginLogoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHVJREFUeNrs17ENgCAMBMFu4PwfI6OIC2jTjZ0y9j/yVUkpY8uX1H9o22fP6n4NlZ8sXU8m95Hj6r8X03mP1uM7q6X39H6jC9k5vV8C4vV4tW96zO7V5v8uH816vcfKrf0v035Pz5v8v2X7F1f/h1+2P0C2V5/D1G1XwAAAABJRU5ErkJggg==" class="w-full h-full object-contain rounded-xl" alt="Logo JPX">
+                <img id="loginLogoImg" src="./asset/logo.png" class="w-full h-full object-contain rounded-xl" alt="Logo JPX">
             </div>
             <h1 class="text-2xl font-bold text-slate-900 mb-1">DESAIN & RND PORTAL</h1>
             <p class="text-slate-500 text-sm mb-6">Masuk dengan email tim dan password yang sudah disetujui, atau daftar mandiri untuk pengajuan akses.</p>
@@ -50,7 +45,7 @@ index
             <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 bg-blue-900 rounded-xl flex items-center justify-center shadow-sm border border-slate-200 overflow-hidden p-0.5">
-                        <img id="navLogoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHVJREFUeNrs17ENgCAMBMFu4PwfI6OIC2jTjZ0y9j/yVUkpY8uX1H9o22fP6n4NlZ8sXU8m95Hj6r8X03mP1uM7q6X39H6jC9k5vV8C4vV4tW96zO7V5v8uH816vcfKrf0v035Pz5v8v2X7F1f/h1+2P0C2V5/D1G1XwAAAABJRU5ErkJggg==" class="w-full h-full object-contain rounded-lg" alt="Logo JPX">
+                        <img id="navLogoImg" src="./asset/logo.png" class="w-full h-full object-contain rounded-lg" alt="Logo JPX">
                     </div>
                     <div>
                         <span class="font-bold text-slate-900 block leading-tight">PORTAL TIM DESAIN & RND</span>
@@ -336,8 +331,9 @@ index
         let knownTaskSnapshot = null; // Map id -> status
         let pollingIntervalId = null;
 
-        const defaultLogo = document.getElementById('navLogoImg').src;
-        let appLogo = defaultLogo;
+        const defaultLogo = "./asset/logo.png";
+        const LOGO_STORAGE_KEY = "portal_custom_logo_url";
+        let appLogo = localStorage.getItem(LOGO_STORAGE_KEY) || defaultLogo;
 
         window.onload = function() {
             applyLogo();
@@ -1087,12 +1083,20 @@ index
         }
 
         function saveLogoSettings() {
-            const newUrl = document.getElementById('customLogoUrl').value;
-            if (!newUrl) return;
+            const newUrl = document.getElementById('customLogoUrl').value.trim();
+            if (!newUrl) {
+                localStorage.removeItem(LOGO_STORAGE_KEY);
+                appLogo = defaultLogo;
+                applyLogo();
+                closeSettings();
+                showToast("Logo dikembalikan ke ./asset/logo.png", "info");
+                return;
+            }
             appLogo = newUrl;
+            localStorage.setItem(LOGO_STORAGE_KEY, newUrl);
             applyLogo();
             closeSettings();
-            showToast("Logo berhasil diperbarui untuk sesi ini!", "success");
+            showToast("Logo berhasil disimpan!", "success");
         }
 
         function showToast(message, type = 'success') {
@@ -1115,4 +1119,3 @@ index
     </script>
 </body>
 </html>
-Menganalisis
